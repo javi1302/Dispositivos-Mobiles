@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UmverSchoolApp.Views.LoginPage"
+             Title="UMVER SCHOOL">
+    <VerticalStackLayout Padding="30" Spacing="15" VerticalOptions="Center">
+        <Label Text="UMVER SCHOOL" FontSize="28" HorizontalOptions="Center" FontAttributes="Bold" />
+        <Entry x:Name="EntryUsuario" Placeholder="Usuario o correo" />
+        <Entry x:Name="EntryPassword" Placeholder="Contraseña" IsPassword="True" />
+        <Picker x:Name="PickerRol" Title="Ingresar como">
+            <Picker.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>Chofer</x:String>
+                    <x:String>Alumno</x:String>
+                </x:Array>
+            </Picker.ItemsSource>
+        </Picker>
+        <Button Text="Entrar" Clicked="OnEntrarClicked" />
+        <Label x:Name="LabelError" TextColor="Red" HorizontalOptions="Center" />
+        <Button Text="Registrarme como chofer" Clicked="OnRegistroChoferClicked" BackgroundColor="Transparent" TextColor="Black" />
+        <Button Text="Registrarme como alumno" Clicked="OnRegistroAlumnoClicked" BackgroundColor="Transparent" TextColor="Black" />
+    </VerticalStackLayout>
+</ContentPage>

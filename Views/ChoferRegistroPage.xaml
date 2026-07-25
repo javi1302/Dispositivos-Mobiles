@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UmverSchoolApp.Views.ChoferRegistroPage"
+             Title="Registro de chofer">
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="12">
+            <Entry x:Name="EntryUsuario" Placeholder="Usuario" />
+            <Entry x:Name="EntryEmail" Placeholder="Correo" Keyboard="Email" />
+            <Entry x:Name="EntryPassword" Placeholder="Contraseña" IsPassword="True" />
+            <Entry x:Name="EntryNombre" Placeholder="Nombre completo" />
+            <Entry x:Name="EntryLicencia" Placeholder="Número de licencia" />
+            <Entry x:Name="EntryPlaca" Placeholder="Placa de la unidad" />
+            <Button Text="Registrarme" Clicked="OnRegistrarClicked" />
+            <Label x:Name="LabelEstado" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

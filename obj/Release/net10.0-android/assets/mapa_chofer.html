@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style> html, body, #mapa { height: 100%; margin: 0; } </style>
+</head>
+<body>
+  <div id="mapa"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    var mapa = L.map('mapa').setView([21.1562, -101.6861], 15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapa);
+    var marcador = L.marker([21.1562, -101.6861]).addTo(mapa);
+
+    // Esta función la llama C# vía EvaluateJavaScriptAsync cada vez que hay una nueva coordenada
+    function actualizarPosicion(lat, lon) {
+      var nuevaPos = new L.LatLng(lat, lon);
+      marcador.setLatLng(nuevaPos);
+      mapa.panTo(nuevaPos);
+    }
+  </script>
+</body>
+</html>

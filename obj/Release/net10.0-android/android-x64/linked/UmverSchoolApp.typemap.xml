@@ -1,0 +1,8 @@
+<api type="release" assembly-name="UmverSchoolApp" mvid="a27e5d9470fc47fab0c4e417b00eb666">
+  <module assembly-name="UmverSchoolApp" mvid="a27e5d9470fc47fab0c4e417b00eb666" mvid-bytes="lF1+ovxw+kewxOQXsA62Zg==">
+    <types-scratch>
+      <entry key="crc64f93be4ff8673c15a/MainActivity" java-name="crc64f93be4ff8673c15a/MainActivity" managed-type-name="UmverSchoolApp.MainActivity" token="33554443" />
+      <entry key="crc64f93be4ff8673c15a/MainApplication" java-name="crc64f93be4ff8673c15a/MainApplication" managed-type-name="UmverSchoolApp.MainApplication" token="33554444" />
+    </types-scratch>
+  </module>
+</api>

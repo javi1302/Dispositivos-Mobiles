@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UmverSchoolApp.Views.ChoferGpsPage"
+             Title="Ruta en curso">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Label Grid.Row="0" x:Name="LabelEstado" Padding="10" HorizontalOptions="Center" />
+        <WebView Grid.Row="1" x:Name="MapaWebView" Source="mapa_chofer.html" />
+        <Button Grid.Row="2" Text="Activar GPS / iniciar viaje" Clicked="OnActivarGpsClicked" Margin="10" />
+    </Grid>
+</ContentPage>

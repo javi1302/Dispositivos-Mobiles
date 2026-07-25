@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style> html, body, #mapa { height: 100%; margin: 0; } </style>
+</head>
+<body>
+  <div id="mapa"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    var mapa = L.map('mapa').setView([21.1562, -101.6861], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapa);
+
+    // Marcador del transporte (posición en vivo del chofer)
+    var iconoBus = L.icon({
+      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41]
+    });
+    var marcadorBus = L.marker([21.1562, -101.6861], { icon: iconoBus }).addTo(mapa);
+
+    // Paradas restantes + destino final
+    var puntosRuta = [];
+    var marcadoresParadas = [];
+    var lineaRuta = null;
+
+    function agregarParada(lat, lon, nombre) {
+      var marcador = L.marker([lat, lon]).addTo(mapa).bindPopup(nombre);
+      marcadoresParadas.push(marcador);
+
+      puntosRuta.push([lat, lon]);
+
+      // (re)dibuja la polilínea que une todas las paradas conforme se agregan
+      if (lineaRuta) {
+        mapa.removeLayer(lineaRuta);
+      }
+      lineaRuta = L.polyline(puntosRuta, { color: '#1d80c2', weight: 4 }).addTo(mapa);
+
+      // ajusta el zoom para que se vean todas las paradas agregadas hasta ahora
+      mapa.fitBounds(lineaRuta.getBounds(), { padding: [30, 30] });
+    }
+
+    // Esta función la llama C# vía EvaluateJavaScriptAsync con la posición en vivo del transporte
+    function actualizarPosicion(lat, lon) {
+      var nuevaPos = new L.LatLng(lat, lon);
+      marcadorBus.setLatLng(nuevaPos);
+      mapa.panTo(nuevaPos);
+    }
+
+    // Limpia todas las paradas dibujadas (útil si cambias de ruta)
+    function limpiarParadas() {
+      marcadoresParadas.forEach(function (m) { mapa.removeLayer(m); });
+      marcadoresParadas = [];
+      puntosRuta = [];
+      if (lineaRuta) {
+        mapa.removeLayer(lineaRuta);
+        lineaRuta = null;
+      }
+    }
+  </script>
+</body>
+</html>

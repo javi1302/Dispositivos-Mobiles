@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UmverSchoolApp.Views.AlumnoEsperaPage"
+             Title="Mi transporte">
+    <VerticalStackLayout Padding="25" Spacing="10" VerticalOptions="Center">
+        <Label x:Name="LabelParada" FontSize="20" HorizontalOptions="Center" />
+        <Label x:Name="LabelHorario" HorizontalOptions="Center" />
+        <Label x:Name="LabelEspera" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center" />
+        <Label x:Name="LabelMovimiento" HorizontalOptions="Center" />
+        <Button Text="Ya subí al transporte" Clicked="OnSubiAlTransporteClicked" />
+    </VerticalStackLayout>
+</ContentPage>
